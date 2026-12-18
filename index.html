@@ -48,13 +48,12 @@
       </h1>
 
       <!-- メニュー -->
-      <!-- <nav>
+      <nav>
         <ul>
-          <li><a href="#profile">profile</a></li>
-          <li><a href="#message">message</a></li>
           <li><a href="#library">library</a></li>
+          <li><a href="#profile">profile</a></li>
         </ul>
-      </nav> -->
+      </nav>
     </header>
 
     <main>
@@ -63,27 +62,16 @@
     --------------------------------------------->
       <div id="home">
         <picture>
-          <!-- 画面幅600px以下のときに表示する画像 -->
-          <source
-            media="(max-width: 600px)"
-            srcset="./img/01_mainvisual_sp.jpg"
-          />
-
-          <!-- 601px以上のときに表示する画像 -->
-          <img src="./img/01_mainvisual_dt.png" alt="メインビジュアル" />
+          <source media="(max-width: 600px)" srcset="./img/01_mainvisual_sp.jpg" />
+          <img src="./img/01_mainvisual_dt.png" alt="ARIGATO" />
         </picture>
       </div>
 
-      <!-------------------------------------------
-        ホームページについて
-    --------------------------------------------->
-
-  <div class="hp">
-    <p>本サイトでは、私の実体験を題材にした<br>
-      架空の映画作品を、動画配信サイト風の<br>
-      ラインナップとしてご紹介しています。<br>
-  （※実際の映像作品はありません）</p>
-  </div>
+      <!-- メインビジュアルの下に、見出しと元の紹介文を置く -->
+      <div class="hp">
+        <h2>私の人生、勝手に映画化。</h2>
+        <p>本サイトでは、私の実体験を題材にした<br class="sp">架空の映画作品を、<br class="pc">動画配信サイト風の<br class="sp">ラインナップとしてご紹介しています。<br>（※実際の映像作品はありません）</p>
+      </div>
 
       <!-------------------------------------------
         profile
@@ -169,17 +157,18 @@
           1作品目：とりあえずウーロン茶
       --------------------------------------------->
         <article id="movie-tea" class="movie">
-          <!-- 作品のメイン画像 -->
-          <img
-            class="movie-image"
-            src="./img/03_tea.jpg"
-            alt="とりあえずウーロン茶"
-          />
+          <!-- 作品画像、キャッチコピー、作品紹介、コメント -->
+          <div class="movie-top">
+            <img class="movie-image" src="./img/03_tea.jpg" alt="とりあえずウーロン茶" />
+            <!-- ストーリーの一節。スマホでは画像の下、PCでは画像の右に表示 -->
+            <p class="movie-copy" aria-hidden="true">
+              <span>movie 01</span>
+              武器はウーロン茶一杯。
+            </p>
+          </div>
 
-          <!-- タイトル・上映時間・ストーリー -->
           <section class="movie-info">
             <h2 class="movie-title">とりあえず ウーロン茶</h2>
-
             <p class="movie-time">2026　2時間55分</p>
 
             <h3 class="story-title">ストーリー</h3>
@@ -230,23 +219,25 @@
               alt="とりあえずウーロン茶に寄せられたコメント"
             />
           </section>
+          <a class="back" href="#library">↑ 作品一覧へ戻る</a>
         </article>
 
         <!-------------------------------------------
           2作品目：STAR CANDY STORY
       --------------------------------------------->
         <article id="movie-candy" class="movie">
-          <!-- 作品のメイン画像 -->
-          <img
-            class="movie-image"
-            src="./img/04_candy.jpg"
-            alt="STAR CANDY STORY"
-          />
+          <!-- 作品画像、キャッチコピー、作品紹介、コメント -->
+          <div class="movie-top">
+            <img class="movie-image" src="./img/04_candy.jpg" alt="STAR CANDY STORY" />
+            <!-- ストーリーの一節。スマホでは画像の下、PCでは画像の右に表示 -->
+            <p class="movie-copy" aria-hidden="true">
+              <span>movie 02</span>
+              すれ違いの先に待つのは、<br>戦いか、それとも――。
+            </p>
+          </div>
 
-          <!-- タイトル・上映時間・ストーリー -->
           <section class="movie-info">
             <h2 class="movie-title">STAR CANDY STORY</h2>
-
             <p class="movie-time">2026　90分</p>
 
             <h3 class="story-title">ストーリー</h3>
@@ -269,23 +260,25 @@
               alt="STAR CANDY STORYに寄せられたコメント"
             />
           </section>
+          <a class="back" href="#library">↑ 作品一覧へ戻る</a>
         </article>
 
         <!-------------------------------------------
           3作品目：LUCKY CLOVER
       --------------------------------------------->
         <article id="movie-clover" class="movie">
-          <!-- 作品のメイン画像 -->
-          <img
-            class="movie-image"
-            src="./img/05_clover.jpg"
-            alt="LUCKY CLOVER"
-          />
+          <!-- 作品画像、キャッチコピー、作品紹介、コメント -->
+          <div class="movie-top">
+            <img class="movie-image" src="./img/05_clover.jpg" alt="LUCKY CLOVER" />
+            <!-- ストーリーの一節。スマホでは画像の下、PCでは画像の右に表示 -->
+            <p class="movie-copy" aria-hidden="true">
+              <span>movie 03</span>
+              本当の幸せとは何か。
+            </p>
+          </div>
 
-          <!-- タイトル・上映時間・ストーリー -->
           <section class="movie-info">
             <h2 class="movie-title">LUCKY CLOVER</h2>
-
             <p class="movie-time">2026　1時間30分</p>
 
             <h3 class="story-title">ストーリー</h3>
@@ -313,6 +306,7 @@
               alt="LUCKY CLOVERに寄せられたコメント"
             />
           </section>
+          <a class="back" href="#library">↑ 作品一覧へ戻る</a>
         </article>
       </section>
       
