@@ -106,13 +106,28 @@ main {
     margin-bottom: 12px;
 }
 
-.hp p {
-    color: #e0dfe2;
+/* 文のまとまりを優先し、狭い画面では必要に応じて折り返す */
+.hp, .story, .profile-text, .movie-copy, .movie-title {
+    line-break: strict;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 
-/* 紹介文のPC用の改行 */
-.pc {
-    display: none;
+.hp p {
+    color: #e0dfe2;
+    max-width: 30em;
+    margin: 0 auto;
+}
+
+/* 括弧の直後の助詞までを一緒に表示 */
+.phrase {
+    white-space: nowrap;
+}
+
+.story p + p,
+.profile-text p + p {
+    margin-top: 0.8em;
 }
 
 /* 作品一覧 */
@@ -198,7 +213,6 @@ main {
 .story p,
 #profile .profile-text p {
     line-height: 1.8;
-    text-wrap: pretty;
 }
 
 .comments {
@@ -291,6 +305,8 @@ main {
         flex-direction: column;
         justify-content: center;
     }
+
+    .hp p { max-width: 21em; }
 
     .hp h2 {
         margin-bottom: 18px;
@@ -466,19 +482,6 @@ main {
         margin-bottom: 12px;
     }
 
-    /* PCとスマホで、紹介文の改行位置を変える */
-    .sp {
-        display: none;
-    }
-
-    .pc {
-        display: inline;
-    }
-
-    .hp p {
-        color: #e0dfe2;
-    }
-
     /* 3. 作品一覧を紹介文の次に、プロフィールを最後にする */
     main {
         display: flex;
@@ -610,11 +613,6 @@ main {
         font-weight: normal;
         text-align: left;
         margin-bottom: 15px;
-    }
-
-    .story p,
-    #profile .profile-text p {
-        text-wrap: pretty;
     }
 
     .comments img {
