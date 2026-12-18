@@ -48,7 +48,10 @@
       </h1>
 
       <!-- メニュー -->
-      <nav>
+      <button type="button" class="menu-button" aria-label="メニュー" aria-expanded="false" aria-controls="menu" hidden>
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu">
         <ul>
           <li><a href="#library">library</a></li>
           <li><a href="#profile">profile</a></li>
@@ -311,5 +314,33 @@
       </section>
       
     </main>
+    <script>
+      const button = document.querySelector(".menu-button");
+      const menu = document.getElementById("menu");
+      button.hidden = false;
+
+      function setMenu(open) {
+        button.setAttribute("aria-expanded", String(open));
+      }
+
+      button.addEventListener("click", () => {
+        setMenu(button.getAttribute("aria-expanded") !== "true");
+      });
+
+      // リンクを選んだときやメニューの外を押したときも閉じる
+      document.addEventListener("click", event => {
+        if (!button.contains(event.target)) setMenu(false);
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          button.focus();
+        }
+      });
+      document.addEventListener("focusin", event => {
+        if (!menu.contains(event.target) && event.target !== button) setMenu(false);
+      });
+      matchMedia("(min-width: 768px)").addEventListener("change", () => setMenu(false));
+    </script>
   </body>
 </html>

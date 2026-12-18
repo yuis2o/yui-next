@@ -237,13 +237,51 @@ main {
     text-align: center;
 }
 
+.menu-button { display: none; }
+
 /* 767px以下の縦スクロール用 */
 @media (max-width: 767px) {
-    #home img {
-        /* ブラウザのツールバーが出ている時の画面の高さを基準にする */
-        max-height: 60vh;
-        max-height: min(58svh, calc(100svh - 304px));
+    /* メイン画像は共通の幅100%・高さ自動で表示 */
+    #header { position: relative; }
+
+    .menu-button:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        margin-right: -10px;
+        cursor: pointer;
     }
+
+    .menu-button span {
+        width: 24px;
+        height: 2px;
+        background: white;
+    }
+
+    .menu-button[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+    .menu-button[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-button[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+
+    .menu-button:not([hidden]) + nav { display: none; }
+    .menu-button[aria-expanded="true"] + nav {
+        display: block;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        z-index: 1;
+        width: 180px;
+        padding: 4px 20px;
+        background: #262529;
+        border-radius: 0 0 8px 8px;
+    }
+
+
+    #header .menu-button:not([hidden]) + nav ul { display: block; }
+    .menu-button:not([hidden]) + #menu li + li { border-top: 1px solid #555; }
 
     .hp {
         margin: 0;
@@ -343,13 +381,6 @@ main {
     }
     .hp p {
         font-size: 0.875rem;
-    }
-}
-
-/* 横向きにしたときもイラストが小さくなりすぎないようにする */
-@media (max-width: 767px) and (orientation: landscape) {
-    #home img {
-        max-height: 64vh;
     }
 }
 
